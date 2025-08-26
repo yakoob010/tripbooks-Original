@@ -27,6 +27,10 @@ const CreateWithTripbooks = () => {
             At TripBooks, we empower you to tell your story your own way. Every memory matters, 
             and our platform helps you cherish them in a way that's personal and timeless.
           </p>
+          <p>
+            If you have ordered a book and received details to log-in, you can visit the 'Create'
+            page and submit yout itinerary, story and images. You can also visit our tutorial video from the link below.
+          </p>
         </div>
       </div>
     </div>

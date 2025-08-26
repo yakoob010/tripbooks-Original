@@ -1,6 +1,6 @@
 .footer-container {
     background-color: #ffffff; /* Set the background to white */
-    color: #333; /* Dark text color for contrast */
+    color: #000000; /* Dark text color for contrast */
     text-align: center;
     padding: 40px 20px;
     
@@ -10,7 +10,7 @@
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
   }
   
   .footer-section {
@@ -19,9 +19,9 @@
   }
   
   .footer-logo {
-    height: 80px; /* Set logo height */
+    height: 50px; /* Set logo height */
     width: auto; /* Maintain aspect ratio */
-    margin-bottom: 20px; /* Space between logo and text */
+    margin-bottom: 30px; /* Space between logo and text */
   }
   
   .footer-section h3 {
@@ -34,7 +34,7 @@
   }
   
   .footer-section a {
-    color: #4fc3f7; /* Change link color */
+    color: #0407b9; /* Change link color */
     text-decoration: none;
   }
   
@@ -44,6 +44,6 @@
   
   .footer-bottom {
     border-top: 1px solid rgba(0, 0, 0, 0.1); /* Light border for separation */
-    padding-top: 10px;
+    padding-top: 5px;
   }
   

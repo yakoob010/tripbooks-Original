@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { BrowserRouter as Router, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Background from "./Components/Background/Background";
 import Navbar from "./Components/Navbar/Navbar";
 import Hero from "./Components/Hero/Hero";
@@ -9,23 +9,38 @@ import CreateWithTripbooks from "./Components/CreateWithTripbooks/CreateWithTrip
 import Testimonials from "./Components/Testimonials/Testimonials";
 import ContactUs from "./Components/ContactUs/ContactUs";
 import Footer from "./Components/Footer/Footer";
-import CreateModal from "./Components/CreateModal/CreateModal"; // Import the CreateModal component
+import CreateModal from "./Components/CreateModal/CreateModal";
+import CreatePage from "./Components/CreatePage/CreatePage";
+import ContactPageDot from "./Components/ContactPageDot/ContactPageDot";
+import AboutUsPage from "./Components/AboutUsPage/AboutUsPage";
 
 const App = () => {
-  // Data for hero section slides
-  let heroData = [
-    { text1: "Dive into", text2: "your passion" },
-    { text1: "Indulge", text2: "your passion" },
-    { text1: "Give in to", text2: "your passions" },
-  ];
-
   const [heroCount, setHeroCount] = useState(2);
   const [playStatus, setPlayStatus] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Data for hero section slides
+  const heroData = [
+    { text1: "Your Travel", text2: "Photo Book" },
+    { text1: "A Lifetime", text2: "of Memories" },
+    { text1: "Travel Photo Books", text2: "with love" },
+  ];
 
   // Function to toggle modal visibility
-  const toggleModal = () => {
-    setIsModalOpen(!isModalOpen);
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
+  // Handle form submission from the modal
+  const handleModalSubmit = (userId, password) => {
+    closeModal();
+    navigate("/create");
   };
 
   // Automatically change hero slide every 5 seconds
@@ -34,13 +49,19 @@ const App = () => {
       setHeroCount((count) => (count === 2 ? 0 : count + 1));
     }, 5000);
 
-    return () => clearInterval(interval); // Cleanup interval on component unmount
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <Router>
-      <Navbar onCreateClick={toggleModal} /> {/* Pass the toggleModal function to Navbar */}
-      <CreateModal isOpen={isModalOpen} onClose={toggleModal} /> {/* CreateModal Component */}
+    <>
+      {/* Render Navbar on all pages */}
+      <Navbar onCreateClick={openModal} />
+
+      <CreateModal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        onSubmit={handleModalSubmit}
+      />
 
       <Routes>
         <Route
@@ -55,21 +76,36 @@ const App = () => {
                 setHeroCount={setHeroCount}
                 playStatus={playStatus}
               />
-              <AboutUs /> {/* About Us section */}
-              <MoreWaysToTripbooks /> {/* More Ways to Tripbooks section */}
-              <CreateWithTripbooks /> {/* New CreateWithTripbooks section */}
-              <Testimonials /> {/* Add Testimonials section */}
-              <div style={{ margin: "80px 0", borderTop: "2px solid rgba(255, 255, 255, 0.2)" }} />
-              <ContactUs /> {/* Add Contact Us section */}
+              <AboutUs />
+              <MoreWaysToTripbooks />
+              <CreateWithTripbooks />
+              <Testimonials />
+              <div
+                style={{
+                  margin: "80px 0",
+                  borderTop: "2px solid rgba(255, 255, 255, 0.2)",
+                }}
+              />
+              <ContactUs />
             </>
           }
         />
-        {/* Create Page Route */}
-        <Route path="/create" element={<CreateModal isOpen={true} onClose={() => {}} />} />
+        <Route path="/create" element={<CreatePage />} />
+        <Route path="/contact" element={<ContactPageDot />} />
+        <Route path="/about" element={<AboutUsPage onCreateClick={openModal} />} /> {/* Pass onCreateClick */}
       </Routes>
-      <Footer /> {/* Footer available across all pages */}
+
+      <Footer />
+    </>
+  );
+};
+
+const WrappedApp = () => {
+  return (
+    <Router>
+      <App />
     </Router>
   );
 };
 
-export default App;
+export default WrappedApp;

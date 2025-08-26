@@ -1,62 +1,212 @@
 .more-ways-section {
-    padding: 50px;
-    text-align: center;
-    background-color: #f2f2f2;
-    margin-bottom: 50px; /* Added margin to separate from other sections */
-    border-top: 2px solid #007bff; /* Top border for visual separation */
-  }
-  
-  .more-ways-section h2 {
-    font-size: 36px;
-    margin-bottom: 30px;
-    color: #333;
-  }
-  
+  padding: 50px;
+  text-align: center;
+  background-color: #f2f2f2;
+  margin-bottom: 50px;
+  border-top: 2px solid #ff6600; /* Orange border */
+}
+
+.more-ways-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  font-weight: bold;
+  color: #333;
+}
+
+.tripbook-slides {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.tripbook-slide {
+  position: relative;
+  width: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tripbook-slide:hover {
+  transform: translateY(-10px);
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.tripbook-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.tripbook-image {
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.tripbook-image-container:hover .tripbook-image {
+  transform: scale(1.1);
+}
+
+.tripbook-image-container:hover .hover-details {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-details ul {
+  list-style: none;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hover-details li {
+  margin-bottom: 10px;
+}
+
+.hover-details::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hover-details::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+}
+
+.tripbook-slide h3 {
+  font-size: 22px;
+  margin: 15px 0;
+  color: #333;
+}
+
+.tripbook-slide p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+  padding: 0 15px;
+}
+
+.order-button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  background-color: #ce0606;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.order-button:hover {
+  background-color: #b00000;
+  transform: scale(1.05);
+}
+
+/* Unique Designs for Each Book */
+.solo-book {
+  background: linear-gradient(135deg, #FFDDC1, #FFABAB);
+}
+
+.family-book {
+  background: linear-gradient(135deg, #A0E7E5, #B4F8C8);
+}
+
+.couples-book {
+  background: linear-gradient(135deg, #FFC6FF, #BDB2FF);
+}
+
+.details-button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background-color: #000000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 7px;
+}
+
+.details-button:hover {
+  background-color: #b30000;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.popup-content h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.popup-content ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.popup-content li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.close-popup {
+  padding: 8px 16px;
+  background-color: #ce0606;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.close-popup:hover {
+  background-color: #b00000;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
   .tripbook-slides {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
-  
+
   .tripbook-slide {
-    width: 30%;
-    margin: 15px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    border: 1px solid #e1e1e1; /* Border for each slide */
-  }
-  
-  .tripbook-image {
     width: 100%;
-    height: auto;
-    border-radius: 10px;
+    max-width: 90%;
   }
-  
-  .tripbook-slide h3 {
+
+  .more-ways-section h2 {
     font-size: 24px;
-    margin: 15px 0;
   }
-  
-  .tripbook-slide p {
-    font-size: 18px;
-    color: #666;
-  }
-  
-  .order-button {
-    font-size: 20px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    background-color: #007bff;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .order-button:hover {
-    background-color: #0056b3;
-  }
-  
+}
+
+

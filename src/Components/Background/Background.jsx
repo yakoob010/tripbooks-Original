@@ -1,37 +1,34 @@
-import './Background.css'
+import React, { useEffect, useState } from 'react';
+import './Background.css';
 
-import image1 from '../../assets/image1.jpg'
-import image2 from '../../assets/image2.jpg'
-import image3 from '../../assets/image3.jpg'
-import video1 from '../../assets/video1.mp4'
+import image1 from '../../assets/image1.jpg';
+import image2 from '../../assets/image2.jpg';
+import image3 from '../../assets/image3.jpg';
+import image4 from '../../assets/image4.jpg';
+import image5 from '../../assets/image5.jpg';
 
+const Background = () => {
+    const [heroCount, setHeroCount] = useState(0); // Local state to track the current background index
 
-const Background = ({playStatus,heroCount}) => {
+    // Array of images for easy management
+    const images = [image1, image2, image3, image4, image5];
 
-    if (playStatus) {
-        return (
-            <video className='background fade-in' autoPlay loop muted>
-                <source src={video1} type='video/mp4'/>
+    // Update heroCount every 10 seconds
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setHeroCount((prevCount) => (prevCount + 1) % images.length);
+        }, 10000); // Change every 10 seconds
 
-            </video>
-        )
-    }
-    else if(heroCount===0)
-    {
-        return <img src={image1} className='background fade-in' alt=""/>
-    }    
-    else if(heroCount===1)
-    {
-        return <img src={image2} className='background fade-in' alt=""/>
-    }
-     else if(heroCount===2)
-    {
-        return <img src={image3} className='background' alt=""/>
-    }
-    
+        return () => clearInterval(interval); // Cleanup the interval
+    }, [images.length]);
 
+    return (
+        <img
+            src={images[heroCount]}
+            className="background fade-in"
+            alt={`Background ${heroCount + 1}`}
+        />
+    );
+};
 
-    
-}
-
-export default Background 
+export default Background;

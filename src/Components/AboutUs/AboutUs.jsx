@@ -10,26 +10,26 @@ const AboutUs = () => {
       <div className="about-us-section">
         <h2>About Us</h2>
         <p>
-          Welcome to TripBooks, your go-to platform for creating and sharing unforgettable travel memories! 
-          We provide travelers with personalized digital and printed albums to cherish their adventures. 
-          Whether you want to relive your favorite moments or share your stories with the world, TripBooks is here to help.
+          Welcome to TripBooks, your ultimate partner in preserving the beautiful memories of your travels, anywhere in the world!!
         </p>
         <p>
-          Our team is passionate about travel, photography, and storytelling. With our platform, you can 
-          create beautifully designed albums, capturing the essence of your trips in both digital and print formats.
+          Based in the picturesque island of Sri Lanka, Our fully-customised and individually personalized coffee-table photo books 
+          are the perfect memory-saver, when you want to relieve your favourite travel moments, and to share your stories with your world 
+          for generations to come.
+          You can create beautiful photo books, with just a few taps, and get it delivered right at your doorstep.
         </p>
       </div>
 
       {/* Why You'll Love Us Section */}
       <div className="why-love-us-section">
         <img src={logo} alt="Logo" className="about-us-logo" /> {/* Centered logo */}
-        <h2>Why You'll Love Us</h2>
+        <h2>Why We Are The Best</h2>
 
         <div className="about-us-features">
           <div className="feature-item">
             <FaHeart className="feature-icon" />
-            <h3>Passion for Travel</h3>
-            <p>We care deeply about your journeys and provide the best ways to cherish them forever.</p>
+            <h3>Preserving a lifetime</h3>
+            <p>Creating your own travel photo book that will preserve your memories to cherish for a lifetime, and generations more to come</p>
           </div>
 
           <div className="feature-item">

@@ -1,42 +1,84 @@
-.nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 40px 120px;
-    color: rgb(233, 236, 239);
+/* Main container for navbar layout */
+.navbar-container {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  align-items: center;
+  padding: 20px 0;
+  position: fixed; /* Ensures it stays at the top of the page */
+  top: 0;
+  left: 0;
+  width: 100%; /* Spans the full width of the page */
+  background-color: rgba(0, 0, 0, 0); /* Optional: Semi-transparent background for overlay effect */
+  z-index: 10; /* Ensures it stays above the background image */
+  color: white; /* Text color for visibility */
+  padding: 10px 20px;
 }
 
+/* Navbar visible state */
+.navbar-container.visible {
+  transform: translateY(0); /* Fully visible */
+  opacity: 1; /* Fully opaque */
+}
+
+/* Navbar hidden state */
+.navbar-container.hidden {
+  transform: translateY(-100%); /* Moves navbar out of view */
+  opacity: 0; /* Fully transparent */
+}
+
+/* Logo styling */
 .nav-logo {
-    font-family: outfit;
-    font-size: 50px;
-    font-weight: 600;
+  margin-bottom: 10px; /* Reduce space between logo and "Create" button */
+  margin-top: 10px;
 }
 
+.logo-image {
+  width: 190px; /* Adjust logo size as needed */
+  height: auto;
+}
+
+/* "Create" button styling - Positioned directly under the logo */
+.nav-contact {
+  margin: 15px 0; /* Add spacing around the button */
+  border: 2px solid #c60707; /* Red outline */
+  border-radius: 50px;
+  padding: 8px 20px;
+  background: none; /* No background color */
+  color: white; /* Ensure text color is white */
+  cursor: pointer; /* Pointer on hover to show it's clickable */
+  text-align: center; /* Center-align text inside the button */
+}
+
+.nav-contact:hover {
+  background: rgba(222, 85, 58, 0.944); /* Light red background on hover */
+}
+
+/* Navigation menu styling */
 .nav-menu {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    font-size: 20px;
-    gap: 90px;
+  display: flex;
+  justify-content: center; /* Center the menu items */
+  align-items: center;
+  list-style: none;
+  gap: 80px; /* Space between items */
+  margin: 0;
+  padding: 0;
+  font-size: 18px; /* Adjust font size */
+}
+
+.nav-menu li {
+  color: rgb(255, 255, 255); /* Set all navbar items to white */
 }
 
 .nav-menu li a {
-    text-decoration: none;  /* Remove underline */
-    color: rgb(252, 252, 252);           /* Set link text to white */
+  text-decoration: none;
+  color: rgb(253, 247, 247); /* Set link text to white */
 }
 
 .nav-menu li a:hover {
-    color: #f7efef;            /* Optional: change color on hover */
+  color: #e76f57; /* Optional: subtle color change on hover */
 }
 
-.nav-contact {
-    border-radius: 50px;
-    padding: 10px 38px;
-    background: #c01717;
-    color: black;
-}
-.logo-image {
-    width: 300px; /* Adjust the size of your logo as needed */
-    height: auto;
-    margin-right: 10px; /* Add some space between logo and text */
-}
+
+
+
+
